@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -60,7 +62,7 @@ class MainActivity : ComponentActivity() {
                         }
 
                         // Local state
-                        var localCount: Int by remember {
+                        val localState: MutableState<Int> = remember {
                             mutableIntStateOf(0)
                         }
 
@@ -73,9 +75,9 @@ class MainActivity : ComponentActivity() {
                                 style = MaterialTheme.typography.titleLarge
                             )
                             CounterView(
-                                count = localCount,
-                                onMinus = { localCount-- },
-                                onPlus = { localCount++ }
+                                count = localState.value,
+                                onMinus = { localState.value-- },
+                                onPlus = { localState.value++ }
                             )
                         }
                     }
