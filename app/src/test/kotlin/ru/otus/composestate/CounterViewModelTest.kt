@@ -48,4 +48,14 @@ class CounterViewModelTest {
         viewModel.minus()
         assertEquals(-10, viewModel.count.value)
     }
+
+    @Test
+    fun resetRestoresInitialValue() {
+        val viewModel = CounterViewModel(initial = 0)
+        viewModel.plus()
+        viewModel.plus()
+        assertEquals(2, viewModel.count.value)
+        viewModel.reset()
+        assertEquals(0, viewModel.count.value)
+    }
 }

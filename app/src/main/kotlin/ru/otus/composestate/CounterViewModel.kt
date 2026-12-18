@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 
 class CounterViewModel @JvmOverloads constructor(
-    initial: Int = 0,
+    private val initial: Int = 0,
     private val min: Int = -10,
     private val max: Int = 10
 ) : ViewModel() {
@@ -20,5 +20,9 @@ class CounterViewModel @JvmOverloads constructor(
 
     fun plus() {
         count.value = (count.value + 1).coerceAtMost(max)
+    }
+
+    fun reset() {
+        count.value = initial
     }
 }

@@ -5,4 +5,8 @@
     <string name="lbl_count">Count: %1$d</string>
     <string name="lbl_from_model">From model</string>
     <string name="lbl_from_local">From local</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="dlg_reset_title">Reset counter?</string>
+    <string name="dlg_reset_message">Current value (%1$d) will be set back to 0.</string>
 </resources>
