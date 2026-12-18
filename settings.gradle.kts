@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Compose state"
 include(":app")
+include(":app:snapshot")
  
