@@ -1,5 +1,6 @@
 package ru.otus.composestate.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.AlertDialog
@@ -13,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -30,6 +32,18 @@ fun CounterSection(
 ) {
     // Justified local UI state: only controls whether this confirmation dialog is visible
     var showResetDialog by rememberSaveable { mutableStateOf(false) }
+
+    val context = LocalContext.current
+    val isMax = count == 10
+
+    // ❌ Bad: bare side-effect runs on every recomposition while count == 10
+    if (isMax) {
+        Toast.makeText(
+            /* context = */ context,
+            /* text = */ "Max reached!",
+            /* duration = */ Toast.LENGTH_SHORT
+        ).show()
+    }
 
     Column(
         modifier = modifier,
