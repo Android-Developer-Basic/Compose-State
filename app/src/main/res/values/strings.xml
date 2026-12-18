@@ -3,4 +3,6 @@
     <string name="btn_increment">Increment</string>
     <string name="btn_decrement">Decrement</string>
     <string name="lbl_count">Count: %1$d</string>
+    <string name="lbl_from_model">From model</string>
+    <string name="lbl_from_local">From local</string>
 </resources>

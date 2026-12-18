@@ -5,14 +5,22 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.State
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import ru.otus.composestate.ui.CounterView
 import ru.otus.composestate.ui.theme.ComposeStateTheme
 
@@ -25,20 +33,51 @@ class MainActivity : ComponentActivity() {
         setContent {
             ComposeStateTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-                    val count: Int by viewModel.count
-
-                    Box(
+                    Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding),
-                        contentAlignment = Alignment.Center
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically)
                     ) {
-                        CounterView(
-                            count = count,
-                            onMinus = viewModel::minus,
-                            onPlus = viewModel::plus
-                        )
+
+                        // Model state
+                        val modelCount: Int by viewModel.count
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.lbl_from_model),
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                            CounterView(
+                                count = modelCount,
+                                onMinus = viewModel::minus,
+                                onPlus = viewModel::plus
+                            )
+                        }
+
+                        // Local state
+                        var localCount: Int by remember {
+                            mutableIntStateOf(0)
+                        }
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.lbl_from_local),
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                            CounterView(
+                                count = localCount,
+                                onMinus = { localCount-- },
+                                onPlus = { localCount++ }
+                            )
+                        }
                     }
                 }
             }
