@@ -1,9 +1,8 @@
 package ru.otus.composestate
 
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.update
 
 class CounterViewModel @JvmOverloads constructor(
     initial: Int = 0,
@@ -13,13 +12,13 @@ class CounterViewModel @JvmOverloads constructor(
     /**
      * Current count
      */
-    val count: StateFlow<Int> field = MutableStateFlow(initial)
+    val count: State<Int> field = mutableStateOf(initial)
 
     fun minus() {
-        count.update { (it - 1).coerceAtLeast(min) }
+        count.value = (count.value - 1).coerceAtLeast(min)
     }
 
     fun plus() {
-        count.update { (it + 1).coerceAtMost(max) }
+        count.value = (count.value + 1).coerceAtMost(max)
     }
 }
