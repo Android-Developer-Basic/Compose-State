@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,13 +37,15 @@ fun CounterSection(
     val context = LocalContext.current
     val isMax = count == 10
 
-    // ❌ Bad: bare side-effect runs on every recomposition while count == 10
-    if (isMax) {
-        Toast.makeText(
-            /* context = */ context,
-            /* text = */ "Max reached!",
-            /* duration = */ Toast.LENGTH_SHORT
-        ).show()
+    // ✅ Good: LaunchedEffect runs after commit only when isMax changes
+    LaunchedEffect(isMax) {
+        if (isMax) {
+            Toast.makeText(
+                /* context = */ context,
+                /* text = */ "Max reached!",
+                /* duration = */ Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 
     Column(
